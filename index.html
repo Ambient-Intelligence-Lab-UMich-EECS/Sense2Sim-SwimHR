@@ -1231,9 +1231,10 @@ body.nobar #dots { opacity: 0; pointer-events: none; }
 #preader .prh button { flex: none; height: 40px; min-width: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink); font: 600 16px/1 var(--font); cursor: pointer; }
 #preader .prh button:is(:hover, :focus-visible) { border-color: var(--accent); outline: none; }
 #preader .prx { font-size: 24px; padding: 0; }
-#preader .prb { --pw: 880px; flex: 1; min-height: 0; position: relative; overflow: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 22px; background: color-mix(in srgb, var(--ink) 9%, var(--bg)); outline: none; overscroll-behavior: contain; }
-#preader .pp { position: relative; flex: none; width: var(--pw); margin: 0 auto; background: #fff; box-shadow: 0 2px 10px rgb(0 0 0 / 22%); }
+#preader .prb { --paper-zoom: 1; flex: 1; min-height: 0; position: relative; overflow: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 22px; background: color-mix(in srgb, var(--ink) 9%, var(--bg)); outline: none; overscroll-behavior: contain; }
+#preader .pp { position: relative; flex: none; width: 880px; zoom: var(--paper-zoom); margin: 0 auto; background: #fff; box-shadow: 0 2px 10px rgb(0 0 0 / 22%); }
 #preader .pp img { display: block; width: 100%; height: 100%; }
+#preader .pp canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 #preader .phl { position: absolute; border-radius: 3px; background: rgb(255 203 5 / 42%); box-shadow: 0 0 0 3px rgb(255 203 5 / 42%); mix-blend-mode: multiply; pointer-events: none; animation: phl 1.6s ease-out 1; }
 @keyframes phl { 0%, 30% { background: rgb(255 170 0 / 85%); box-shadow: 0 0 0 7px rgb(255 170 0 / 60%); } }
 /* a sentence the paper's pages hold: a click opens the paper at it */
@@ -1249,7 +1250,8 @@ body.nobar #dots { opacity: 0; pointer-events: none; }
 .unipaper .pg[hidden] { display: none; }
 .unipaper.real { padding: 0; background: #fff; }
 .unipaper.real > :not(.pg) { display: none; }
-@media (prefers-reduced-motion: reduce) { #pchip canvas, #pchip span, .pq.inpaper { transition: none; } #pchip.land::after, #preader .phl { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #pchip canvas, #pchip span, .pq.inpaper { transition: none; } #pchip.land::after, #preader .pp canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#preader .phl { animation: none; } }
 
 /* ---------- a first visit's guide (js/tour.js): a card with two or three steps, a ring round what each speaks of ---------- */
 #tour { position: absolute; left: 630px; top: 860px; z-index: 62; width: 660px; box-sizing: border-box; display: grid; grid-template-columns: 1fr auto; gap: 12px 20px; align-items: center; padding: 18px 20px 18px 24px; border-radius: 16px; border: 1.5px solid var(--accent); background: var(--panel); box-shadow: 0 18px 50px rgb(0 0 0 / 35%); animation: tourin .3s cubic-bezier(.22, 1, .36, 1); }
@@ -2422,7 +2424,7 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
 <button type="button" id="pchip" aria-label="Open the paper" hidden><canvas aria-hidden="true"></canvas><span>Open the paper</span></button>
 <div id="pveil" hidden></div>
 <div id="preader" role="dialog" aria-label="The paper" hidden>
-  <div class="prh"><b class="prt"></b><span class="prs"></span><button type="button" class="prz" aria-pressed="false">Zoom in</button><button type="button" class="prx" aria-label="Close">&times;</button></div>
+  <div class="prh"><b class="prt"></b><span class="prs"></span><button type="button" class="prz" aria-pressed="false">Zoom in</button><button type="button" class="pr3" aria-label="3× zoom" aria-pressed="false">3×</button><button type="button" class="prx" aria-label="Close">&times;</button></div>
   <div class="prb" tabindex="0"></div>
 </div>
 <!-- a first visit's guide (js/tour.js), and the button that shows it again on a page that offers it -->
@@ -7167,7 +7169,7 @@ const PAPER_MEDIA = {
 };
 // The paper's pages and where each of the page's sentences stands in them (tools/paper.mjs; do not edit; the
 // paper's own material: never in git). Read by template/js/paper.js.
-const PAPER_PAGES = {"n":16,"w":612,"h":792,"sizes":[[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792]],"quotes":{"the first wearablefree hr monitoring system that captures electrocardiogram ecg signals transmitted through pool water without any onbody device":{"p":0,"r":[[0.0879,0.3791,0.3926,0.0164],[0.0879,0.3942,0.3926,0.0164],[0.0873,0.4093,0.2297,0.0164]]},"ecg chest straps must be worn tightly which is often uncomfortable and distracting":{"p":0,"r":[[0.7075,0.7856,0.2047,0.0164],[0.5195,0.8007,0.393,0.0164],[0.5195,0.8158,0.3242,0.0164]]},"photoplethysmography ppg sensors suffer severe accuracy degradation due to swimminginduced motion artifacts":{"p":0,"r":[[0.3221,0.3338,0.1588,0.0164],[0.0874,0.3489,0.3931,0.0164],[0.0879,0.364,0.2463,0.0164]]},"current wearables mostly expose hr only after the session":{"p":0,"r":[[0.5925,0.8761,0.32,0.0164],[0.0879,0.6671,0.124,0.0143],[0.0976,0.6877,0.3858,0.0119],[0.0879,0.7028,0.3955,0.0119],[0.0879,0.7179,0.3926,0.0119],[0.0879,0.733,0.1913,0.0119],[0.0922,0.7597,0.1204,0.0131],[0.0875,0.8131,0.3951,0.0131],[0.0879,0.8257,0.0764,0.0131],[0.0879,0.8421,0.1589,0.0094],[0.0993,0.8534,0.2369,0.0131],[0.0874,0.8659,0.2025,0.0131],[0.0879,0.8785,0.2113,0.0131],[0.489,0.954,0.0221,0.0114]],"more":{"1":[[0.0879,0.0774,0.2785,0.0093],[0.8658,0.0774,0.0463,0.0093],[0.0879,0.1063,0.0759,0.0164]]}},"prior studies have shown that ecg can propagate through water but only in very confined settings":{"p":1,"r":[[0.3935,0.1667,0.087,0.0164],[0.0879,0.1818,0.393,0.0164],[0.0879,0.1969,0.1698,0.0164]]},"with stationary users and electrodes placed close to the body":{"p":1,"r":[[0.0873,0.212,0.3936,0.0164]]},"these feasibility demonstrations do not address the conditions that matter in real swimming":{"p":1,"r":[[0.1656,0.2271,0.3149,0.0164],[0.0879,0.2421,0.3095,0.0164]]},"the rpeak in the qrs complex is widely used for heartrate hr estimation":{"p":2,"r":[[0.2273,0.2968,0.2532,0.0164],[0.0879,0.3119,0.3935,0.0164],[0.0879,0.327,0.0709,0.0164]]},"when the body is immersed in water the cardiac electrical field can propagate into the surrounding conductive medium":{"p":2,"r":[[0.1684,0.4175,0.3121,0.0164],[0.0879,0.4326,0.3926,0.0164],[0.0879,0.4477,0.269,0.0164]]},"we then model the heart as a dipole with a positive and a negative pole":{"p":3,"r":[[0.0871,0.7133,0.3934,0.0164],[0.0879,0.7284,0.0953,0.0164]]},"ecg frontends typically rely on a third bias drivenrightleg electrode in skin contact":{"p":2,"r":[[0.7153,0.2968,0.1972,0.0164],[0.5195,0.3119,0.3754,0.0164]]},"use pool water itself as the sensing medium for ecg":{"p":1,"r":[[0.4587,0.1365,0.0218,0.0164],[0.0879,0.1516,0.3146,0.0164]]},"electrodes closer to the swimmer experience a higher electric potential than those farther away":{"p":4,"r":[[0.5195,0.1365,0.3953,0.0164],[0.5195,0.1516,0.2456,0.0164]]},"allowing ecg sensing through the spatial potential gradient along the swimming lane":{"p":4,"r":[[0.7689,0.1516,0.1432,0.0164],[0.5195,0.1667,0.3926,0.0164],[0.5195,0.1818,0.0306,0.0164]]},"the ecg signal strength shifts across sensing channels":{"p":5,"r":[[0.1229,0.6736,0.3576,0.0164]]},"ecg signals are typically observable in three adjacent channels at a time":{"p":5,"r":[[0.1464,0.8459,0.3369,0.0164],[0.0879,0.861,0.1528,0.0164]]},"poolscale watermediated ecg is extremely weak and strongly environmentdependent":{"p":1,"r":[[0.1979,0.5139,0.285,0.0164],[0.0873,0.529,0.2909,0.0164]]},"in a bathtub with the same subject and 0 5 m electrode spacing the amplitude reaches 688 1 μv but drops to 98 3 μv in the pool":{"p":4,"r":[[0.3606,0.1881,0.1226,0.0164],[0.0879,0.2032,0.3944,0.0164],[0.0879,0.2182,0.3926,0.0164],[0.0879,0.2333,0.0582,0.0164]]},"monitoring a swimmer during laps requires fulllane coverage":{"p":2,"r":[[0.2001,0.8158,0.2803,0.0164],[0.0879,0.834,0.1171,0.0117]]},"standard ecg frontends typically rely on a third bias drivenrightleg electrode in skin contact to stabilize the input commonmode voltage and prevent adc saturation":{"p":2,"r":[[0.6533,0.2968,0.2592,0.0164],[0.5195,0.3119,0.3926,0.0164],[0.5195,0.327,0.3926,0.0164],[0.5195,0.342,0.0698,0.0164]]},"different strokes and intensities induce qualitatively different artifact patterns which can obscure qrs complexes and cause false peaks or missed beats":{"p":2,"r":[[0.6987,0.4389,0.2134,0.0164],[0.5195,0.454,0.3953,0.0164],[0.5195,0.4691,0.3951,0.0164]]},"these artifacts vary across strokes making fixedthreshold peak detection unreliable":{"p":1,"r":[[0.3126,0.6346,0.1679,0.0164],[0.0879,0.6497,0.3858,0.0164]]},"evaluate them with 34 swimmers across two public swimming pools":{"p":1,"r":[[0.7652,0.5945,0.1473,0.0164],[0.5358,0.6096,0.3763,0.0164],[0.5358,0.6247,0.1149,0.0164]]},"ecg transmission in pool water can be modeled as a quasistatic conduction process":{"p":3,"r":[[0.1568,0.4088,0.3237,0.0164],[0.0879,0.4239,0.2331,0.0164]]},"these resistors provide a weak bias path that stabilizes the input commonmode voltage without requiring direct bodyelectrode contact":{"p":5,"r":[[0.2807,0.4591,0.2002,0.0164],[0.0879,0.4742,0.3926,0.0164],[0.0873,0.4893,0.3288,0.0164]]},"we pair electrodes along a single lane rope":{"p":4,"r":[[0.1815,0.8761,0.2782,0.0164]]},"this configuration forms 13 differential channels in total":{"p":4,"r":[[0.8825,0.7403,0.0296,0.0164],[0.5195,0.7554,0.3466,0.0164]]},"we redirect the drl feedback path to the differential input nodes through highvalue 10 mω resistors":{"p":5,"r":[[0.4074,0.429,0.0731,0.0164],[0.0879,0.4441,0.3926,0.0164],[0.0879,0.4591,0.1889,0.0164]]},"the improvement is most pronounced for butterfly where mae decreases from 2 46 2 47 bpm to 1 56 1 25 bpm":{"p":10,"r":[[0.305,0.7038,0.1755,0.0164],[0.0879,0.7189,0.3786,0.0164],[0.0879,0.734,0.1839,0.0164]]},"figure 5 unet for segmentationbased rpeak detection":{"p":6,"r":[[0.0879,0.2623,0.3955,0.0119],[0.0879,0.2774,0.0334,0.0119]]},"if the interval to the next detected peak exceeds 1 5 the expected rr interval we treat it as a transient signal break":{"p":6,"r":[[0.6368,0.822,0.278,0.0164],[0.5195,0.8371,0.3926,0.0164],[0.5195,0.8522,0.0824,0.0164]]},"ecg signals are typically observable in three adjacent channels at a time while signals in distant channels are too weak to detect":{"p":5,"r":[[0.1464,0.8459,0.3369,0.0164],[0.0879,0.861,0.3926,0.0164],[0.0879,0.8761,0.1301,0.0164]]},"the unet provides more accurate rpeak detection than the conventional baseline while temporal consistency filtering further reduces residual detection errors":{"p":10,"r":[[0.1172,0.6132,0.3633,0.0164],[0.0879,0.6283,0.3953,0.0164],[0.0879,0.6434,0.2971,0.0164]]},"the temporal filtering reduces false detections and prevents error propagation during brief signal loss":{"p":7,"r":[[0.4597,0.3462,0.0208,0.0164],[0.0879,0.3613,0.3929,0.0164],[0.0879,0.3764,0.2403,0.0164]]},"the unet yields lower mean mae in every category and lower variability in most cases":{"p":10,"r":[[0.0879,0.6887,0.3926,0.0164],[0.0879,0.7038,0.2123,0.0164]]},"the target swimmer remained within 1 25 m of the sensing electrodes":{"p":11,"r":[[0.4319,0.2202,0.0513,0.0164],[0.0879,0.2353,0.3953,0.0164],[0.0879,0.2504,0.0457,0.0164]]},"we evaluate swimhr only in pools up to 1 6 m deep using a research prototype that holds the electrodes 1 m below the water surface":{"p":11,"r":[[0.6262,0.3503,0.2859,0.0164],[0.5192,0.3654,0.3957,0.0164],[0.5195,0.3805,0.244,0.0164]]},"the signal captured by the lanerope channel shows a mixture of ecg waveforms from both swimmers":{"p":11,"r":[[0.7824,0.8459,0.1297,0.0164],[0.5195,0.861,0.3926,0.0164],[0.5195,0.8761,0.1421,0.0164]]},"higher water conductivity further attenuates the signal as σ appears in the denominator of equation 4":{"p":4,"r":[[0.1465,0.4145,0.334,0.0164],[0.0879,0.4296,0.3725,0.0164]]},"these results indicate that swimhr maintains reliable hr estimation across swimming pool environments":{"p":10,"r":[[0.578,0.8638,0.3368,0.0164],[0.5195,0.8789,0.3951,0.0164]]},"the attenuation rate plateaus once dimensions exceed 3 m 3 m":{"p":15,"r":[[0.6137,0.4806,0.2984,0.0164],[0.5195,0.4957,0.1155,0.0164]]},"pool ladders significantly decrease v pp to 66 μv reducing signal strength to 38 of the original value":{"p":15,"r":[[0.5195,0.7976,0.3926,0.0164],[0.5195,0.8127,0.2878,0.0164]]},"the reinforcing bars reduce v pp from 176 μv to 172 μv causing negligible signal attenuation":{"p":15,"r":[[0.591,0.7674,0.3211,0.0164],[0.5192,0.7825,0.3105,0.0164]]},"our measurements show that a 3 m separation provides the best tradeoff between signal strength and motion robustness":{"p":4,"r":[[0.8868,0.5742,0.0256,0.0164],[0.5195,0.5893,0.3926,0.0164],[0.5195,0.6044,0.3944,0.0164]]},"this effective value is subject and environmentdependent and does not represent the intrinsic cardiac source current":{"p":3,"r":[[0.6753,0.8308,0.2369,0.0164],[0.5195,0.8459,0.3926,0.0164],[0.5195,0.861,0.1564,0.0164]]},"the pools differ in both depth profile and water conductivity":{"p":10,"r":[[0.7921,0.8186,0.12,0.0164],[0.5195,0.8336,0.2825,0.0164]]},"commonly used ppgbased wearables exhibit substantially higher errors and larger performance variability with further degradation during highmotion strokes such as butterfly":{"p":1,"r":[[0.6656,0.1969,0.2465,0.0164],[0.519,0.212,0.3958,0.0164],[0.5195,0.2271,0.3926,0.0164],[0.5191,0.2421,0.3933,0.0164],[0.5195,0.2572,0.3951,0.0164]]},"the templemounted ppg sensor shows an mae of 8 9 bpm for amateur breaststroke but improves to 2 7 bpm for professional swimmers":{"p":9,"r":[[0.7474,0.5537,0.1647,0.0164],[0.5195,0.5687,0.3926,0.0164],[0.5195,0.5838,0.3375,0.0164]]},"the polar verity sense provides denser hr estimates but remains sensitive to motion artifacts and sensor placement variability":{"p":9,"r":[[0.2249,0.3058,0.2559,0.0164],[0.0879,0.3209,0.3926,0.0164],[0.0879,0.336,0.1905,0.0164]]},"unlike the evaluated wearables including the groundtruth ecg chest band which store data locally and provide hr only after the swimming session swimhr places its acquisition and wireless communication units on the pool deck":{"p":9,"r":[[0.1883,0.3511,0.2921,0.0164],[0.0879,0.3662,0.3926,0.0164],[0.0879,0.3813,0.3926,0.0164],[0.0879,0.3964,0.3926,0.0164],[0.0879,0.4115,0.0349,0.0164]]}}};
+const PAPER_PAGES = {"pdf":"paper/paper.pdf","n":16,"w":612,"h":792,"sizes":[[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792]],"quotes":{"the first wearablefree hr monitoring system that captures electrocardiogram ecg signals transmitted through pool water without any onbody device":{"p":0,"r":[[0.0879,0.3791,0.3926,0.0164],[0.0879,0.3942,0.3926,0.0164],[0.0873,0.4093,0.2297,0.0164]]},"ecg chest straps must be worn tightly which is often uncomfortable and distracting":{"p":0,"r":[[0.7075,0.7856,0.2047,0.0164],[0.5195,0.8007,0.393,0.0164],[0.5195,0.8158,0.3242,0.0164]]},"photoplethysmography ppg sensors suffer severe accuracy degradation due to swimminginduced motion artifacts":{"p":0,"r":[[0.3221,0.3338,0.1588,0.0164],[0.0874,0.3489,0.3931,0.0164],[0.0879,0.364,0.2463,0.0164]]},"current wearables mostly expose hr only after the session":{"p":0,"r":[[0.5925,0.8761,0.32,0.0164],[0.0879,0.6671,0.124,0.0143],[0.0976,0.6877,0.3858,0.0119],[0.0879,0.7028,0.3955,0.0119],[0.0879,0.7179,0.3926,0.0119],[0.0879,0.733,0.1913,0.0119],[0.0922,0.7597,0.1204,0.0131],[0.0875,0.8131,0.3951,0.0131],[0.0879,0.8257,0.0764,0.0131],[0.0879,0.8421,0.1589,0.0094],[0.0993,0.8534,0.2369,0.0131],[0.0874,0.8659,0.2025,0.0131],[0.0879,0.8785,0.2113,0.0131],[0.489,0.954,0.0221,0.0114]],"more":{"1":[[0.0879,0.0774,0.2785,0.0093],[0.8658,0.0774,0.0463,0.0093],[0.0879,0.1063,0.0759,0.0164]]}},"prior studies have shown that ecg can propagate through water but only in very confined settings":{"p":1,"r":[[0.3935,0.1667,0.087,0.0164],[0.0879,0.1818,0.393,0.0164],[0.0879,0.1969,0.1698,0.0164]]},"with stationary users and electrodes placed close to the body":{"p":1,"r":[[0.0873,0.212,0.3936,0.0164]]},"these feasibility demonstrations do not address the conditions that matter in real swimming":{"p":1,"r":[[0.1656,0.2271,0.3149,0.0164],[0.0879,0.2421,0.3095,0.0164]]},"the rpeak in the qrs complex is widely used for heartrate hr estimation":{"p":2,"r":[[0.2273,0.2968,0.2532,0.0164],[0.0879,0.3119,0.3935,0.0164],[0.0879,0.327,0.0709,0.0164]]},"when the body is immersed in water the cardiac electrical field can propagate into the surrounding conductive medium":{"p":2,"r":[[0.1684,0.4175,0.3121,0.0164],[0.0879,0.4326,0.3926,0.0164],[0.0879,0.4477,0.269,0.0164]]},"we then model the heart as a dipole with a positive and a negative pole":{"p":3,"r":[[0.0871,0.7133,0.3934,0.0164],[0.0879,0.7284,0.0953,0.0164]]},"ecg frontends typically rely on a third bias drivenrightleg electrode in skin contact":{"p":2,"r":[[0.7153,0.2968,0.1972,0.0164],[0.5195,0.3119,0.3754,0.0164]]},"use pool water itself as the sensing medium for ecg":{"p":1,"r":[[0.4587,0.1365,0.0218,0.0164],[0.0879,0.1516,0.3146,0.0164]]},"electrodes closer to the swimmer experience a higher electric potential than those farther away":{"p":4,"r":[[0.5195,0.1365,0.3953,0.0164],[0.5195,0.1516,0.2456,0.0164]]},"allowing ecg sensing through the spatial potential gradient along the swimming lane":{"p":4,"r":[[0.7689,0.1516,0.1432,0.0164],[0.5195,0.1667,0.3926,0.0164],[0.5195,0.1818,0.0306,0.0164]]},"the ecg signal strength shifts across sensing channels":{"p":5,"r":[[0.1229,0.6736,0.3576,0.0164]]},"ecg signals are typically observable in three adjacent channels at a time":{"p":5,"r":[[0.1464,0.8459,0.3369,0.0164],[0.0879,0.861,0.1528,0.0164]]},"poolscale watermediated ecg is extremely weak and strongly environmentdependent":{"p":1,"r":[[0.1979,0.5139,0.285,0.0164],[0.0873,0.529,0.2909,0.0164]]},"in a bathtub with the same subject and 0 5 m electrode spacing the amplitude reaches 688 1 μv but drops to 98 3 μv in the pool":{"p":4,"r":[[0.3606,0.1881,0.1226,0.0164],[0.0879,0.2032,0.3944,0.0164],[0.0879,0.2182,0.3926,0.0164],[0.0879,0.2333,0.0582,0.0164]]},"monitoring a swimmer during laps requires fulllane coverage":{"p":2,"r":[[0.2001,0.8158,0.2803,0.0164],[0.0879,0.834,0.1171,0.0117]]},"standard ecg frontends typically rely on a third bias drivenrightleg electrode in skin contact to stabilize the input commonmode voltage and prevent adc saturation":{"p":2,"r":[[0.6533,0.2968,0.2592,0.0164],[0.5195,0.3119,0.3926,0.0164],[0.5195,0.327,0.3926,0.0164],[0.5195,0.342,0.0698,0.0164]]},"different strokes and intensities induce qualitatively different artifact patterns which can obscure qrs complexes and cause false peaks or missed beats":{"p":2,"r":[[0.6987,0.4389,0.2134,0.0164],[0.5195,0.454,0.3953,0.0164],[0.5195,0.4691,0.3951,0.0164]]},"these artifacts vary across strokes making fixedthreshold peak detection unreliable":{"p":1,"r":[[0.3126,0.6346,0.1679,0.0164],[0.0879,0.6497,0.3858,0.0164]]},"evaluate them with 34 swimmers across two public swimming pools":{"p":1,"r":[[0.7652,0.5945,0.1473,0.0164],[0.5358,0.6096,0.3763,0.0164],[0.5358,0.6247,0.1149,0.0164]]},"ecg transmission in pool water can be modeled as a quasistatic conduction process":{"p":3,"r":[[0.1568,0.4088,0.3237,0.0164],[0.0879,0.4239,0.2331,0.0164]]},"these resistors provide a weak bias path that stabilizes the input commonmode voltage without requiring direct bodyelectrode contact":{"p":5,"r":[[0.2807,0.4591,0.2002,0.0164],[0.0879,0.4742,0.3926,0.0164],[0.0873,0.4893,0.3288,0.0164]]},"we pair electrodes along a single lane rope":{"p":4,"r":[[0.1815,0.8761,0.2782,0.0164]]},"this configuration forms 13 differential channels in total":{"p":4,"r":[[0.8825,0.7403,0.0296,0.0164],[0.5195,0.7554,0.3466,0.0164]]},"we redirect the drl feedback path to the differential input nodes through highvalue 10 mω resistors":{"p":5,"r":[[0.4074,0.429,0.0731,0.0164],[0.0879,0.4441,0.3926,0.0164],[0.0879,0.4591,0.1889,0.0164]]},"the improvement is most pronounced for butterfly where mae decreases from 2 46 2 47 bpm to 1 56 1 25 bpm":{"p":10,"r":[[0.305,0.7038,0.1755,0.0164],[0.0879,0.7189,0.3786,0.0164],[0.0879,0.734,0.1839,0.0164]]},"figure 5 unet for segmentationbased rpeak detection":{"p":6,"r":[[0.0879,0.2623,0.3955,0.0119],[0.0879,0.2774,0.0334,0.0119]]},"if the interval to the next detected peak exceeds 1 5 the expected rr interval we treat it as a transient signal break":{"p":6,"r":[[0.6368,0.822,0.278,0.0164],[0.5195,0.8371,0.3926,0.0164],[0.5195,0.8522,0.0824,0.0164]]},"ecg signals are typically observable in three adjacent channels at a time while signals in distant channels are too weak to detect":{"p":5,"r":[[0.1464,0.8459,0.3369,0.0164],[0.0879,0.861,0.3926,0.0164],[0.0879,0.8761,0.1301,0.0164]]},"the unet provides more accurate rpeak detection than the conventional baseline while temporal consistency filtering further reduces residual detection errors":{"p":10,"r":[[0.1172,0.6132,0.3633,0.0164],[0.0879,0.6283,0.3953,0.0164],[0.0879,0.6434,0.2971,0.0164]]},"the temporal filtering reduces false detections and prevents error propagation during brief signal loss":{"p":7,"r":[[0.4597,0.3462,0.0208,0.0164],[0.0879,0.3613,0.3929,0.0164],[0.0879,0.3764,0.2403,0.0164]]},"the unet yields lower mean mae in every category and lower variability in most cases":{"p":10,"r":[[0.0879,0.6887,0.3926,0.0164],[0.0879,0.7038,0.2123,0.0164]]},"the target swimmer remained within 1 25 m of the sensing electrodes":{"p":11,"r":[[0.4319,0.2202,0.0513,0.0164],[0.0879,0.2353,0.3953,0.0164],[0.0879,0.2504,0.0457,0.0164]]},"we evaluate swimhr only in pools up to 1 6 m deep using a research prototype that holds the electrodes 1 m below the water surface":{"p":11,"r":[[0.6262,0.3503,0.2859,0.0164],[0.5192,0.3654,0.3957,0.0164],[0.5195,0.3805,0.244,0.0164]]},"the signal captured by the lanerope channel shows a mixture of ecg waveforms from both swimmers":{"p":11,"r":[[0.7824,0.8459,0.1297,0.0164],[0.5195,0.861,0.3926,0.0164],[0.5195,0.8761,0.1421,0.0164]]},"higher water conductivity further attenuates the signal as σ appears in the denominator of equation 4":{"p":4,"r":[[0.1465,0.4145,0.334,0.0164],[0.0879,0.4296,0.3725,0.0164]]},"these results indicate that swimhr maintains reliable hr estimation across swimming pool environments":{"p":10,"r":[[0.578,0.8638,0.3368,0.0164],[0.5195,0.8789,0.3951,0.0164]]},"the attenuation rate plateaus once dimensions exceed 3 m 3 m":{"p":15,"r":[[0.6137,0.4806,0.2984,0.0164],[0.5195,0.4957,0.1155,0.0164]]},"pool ladders significantly decrease v pp to 66 μv reducing signal strength to 38 of the original value":{"p":15,"r":[[0.5195,0.7976,0.3926,0.0164],[0.5195,0.8127,0.2878,0.0164]]},"the reinforcing bars reduce v pp from 176 μv to 172 μv causing negligible signal attenuation":{"p":15,"r":[[0.591,0.7674,0.3211,0.0164],[0.5192,0.7825,0.3105,0.0164]]},"our measurements show that a 3 m separation provides the best tradeoff between signal strength and motion robustness":{"p":4,"r":[[0.8868,0.5742,0.0256,0.0164],[0.5195,0.5893,0.3926,0.0164],[0.5195,0.6044,0.3944,0.0164]]},"this effective value is subject and environmentdependent and does not represent the intrinsic cardiac source current":{"p":3,"r":[[0.6753,0.8308,0.2369,0.0164],[0.5195,0.8459,0.3926,0.0164],[0.5195,0.861,0.1564,0.0164]]},"the pools differ in both depth profile and water conductivity":{"p":10,"r":[[0.7921,0.8186,0.12,0.0164],[0.5195,0.8336,0.2825,0.0164]]},"commonly used ppgbased wearables exhibit substantially higher errors and larger performance variability with further degradation during highmotion strokes such as butterfly":{"p":1,"r":[[0.6656,0.1969,0.2465,0.0164],[0.519,0.212,0.3958,0.0164],[0.5195,0.2271,0.3926,0.0164],[0.5191,0.2421,0.3933,0.0164],[0.5195,0.2572,0.3951,0.0164]]},"the templemounted ppg sensor shows an mae of 8 9 bpm for amateur breaststroke but improves to 2 7 bpm for professional swimmers":{"p":9,"r":[[0.7474,0.5537,0.1647,0.0164],[0.5195,0.5687,0.3926,0.0164],[0.5195,0.5838,0.3375,0.0164]]},"the polar verity sense provides denser hr estimates but remains sensitive to motion artifacts and sensor placement variability":{"p":9,"r":[[0.2249,0.3058,0.2559,0.0164],[0.0879,0.3209,0.3926,0.0164],[0.0879,0.336,0.1905,0.0164]]},"unlike the evaluated wearables including the groundtruth ecg chest band which store data locally and provide hr only after the swimming session swimhr places its acquisition and wireless communication units on the pool deck":{"p":9,"r":[[0.1883,0.3511,0.2921,0.0164],[0.0879,0.3662,0.3926,0.0164],[0.0879,0.3813,0.3926,0.0164],[0.0879,0.3964,0.3926,0.0164],[0.0879,0.4115,0.0349,0.0164]]}}};
 PAPER_PAGES.pages = ["paper/p01.jpg","paper/p02.jpg","paper/p03.jpg","paper/p04.jpg","paper/p05.jpg","paper/p06.jpg","paper/p07.jpg","paper/p08.jpg","paper/p09.jpg","paper/p10.jpg","paper/p11.jpg","paper/p12.jpg","paper/p13.jpg","paper/p14.jpg","paper/p15.jpg","paper/p16.jpg"];
 // ================================================================ the windows a model names
 // A page's window (panel[name]) is a function that draws it, or one of the
@@ -10475,7 +10477,56 @@ const PCHIP = { x: 1822, y: 26, w: 60, h: 78 }; // the chip's place on the stage
 const pchip = document.getElementById("pchip"), preader = document.getElementById("preader"), pveil = document.getElementById("pveil");
 const prb = preader.querySelector(".prb"), prz = preader.querySelector(".prz");
 const P_FIT = 880, P_READ = 1560; // a page's width in the reader: the whole page, or wide enough to read a column
-let ptitle = null, pOpen = false, pZoom = false, pDivs = null;
+const pr3 = preader.querySelector(".pr3");
+let ptitle = null, pOpen = false, pZoom = 1, pDivs = null;
+const PDF_JS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/";
+let pDocument;
+const pVisible = new Set(), pRenders = new Map();
+
+function paperDocument() {
+  if (!pDocument) pDocument = import(PDF_JS + "pdf.min.mjs").then(pdfjs => {
+    pdfjs.GlobalWorkerOptions.workerSrc = PDF_JS + "pdf.worker.min.mjs";
+    return pdfjs.getDocument(new URL(PAPER.pdf, document.baseURI).href).promise;
+  });
+  return pDocument;
+}
+
+function paperRelease(d) {
+  pRenders.get(d)?.task?.cancel();
+  pRenders.delete(d);
+  d.querySelector("canvas")?.remove();
+}
+
+// Keep a bitmap only for pages in view. A completed draw replaces the preview
+// (or the previous zoom) only if the reader still wants that page and scale.
+async function paperDraw(d) {
+  if (!pOpen) return;
+  const width = Math.ceil(Math.max(d.clientWidth * pZoom, d.getBoundingClientRect().width) * devicePixelRatio);
+  if (pRenders.get(d)?.width === width) return;
+  pRenders.get(d)?.task?.cancel();
+  const job = { width };
+  pRenders.set(d, job);
+  try {
+    const doc = await paperDocument();
+    if (pRenders.get(d) !== job) return;
+    const page = await doc.getPage(Number(d.dataset.page));
+    if (pRenders.get(d) !== job) return;
+    const viewport = page.getViewport({ scale: width / page.getViewport({ scale: 1 }).width });
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = Math.ceil(viewport.height);
+    canvas.setAttribute("aria-hidden", "true");
+    job.task = page.render({ canvasContext: canvas.getContext("2d"), viewport });
+    await job.task.promise;
+    if (pRenders.get(d) !== job) return;
+    d.querySelector("canvas")?.remove();
+    d.querySelector("img").after(canvas);
+  } catch (error) {
+    if (pRenders.get(d) !== job) return;
+    paperRelease(d);
+    console.warn("Using the paper preview:", error.message);
+  }
+}
 // a sentence's words as tools/lib/quote.mjs reads them (tools/paper.mjs, keyOf): the key it is found under
 const pKey = (s) => (s.normalize("NFKC").replace(/­/g, "").replace(/(?<=\p{L})[-‐‑](?=\p{L})/gu, "").replace(/\[\s*\d+(?:\s*[,–-]\s*\d+)*\s*\]/g, " ").toLowerCase().match(/[\p{L}\p{N}]+/gu) || []).join(" ");
 const pMoves = () => !reduce && !(navigator.webdriver && !(window.__sw || {}).fly);
@@ -10483,13 +10534,37 @@ const P_EASE = "cubic-bezier(.22, 1, .36, 1)";
 
 function paperBuild() {
   if (pDivs) return;
+  const observer = PAPER.pdf && typeof IntersectionObserver !== "undefined" && new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting && pOpen) { pVisible.add(target); paperDraw(target); }
+      else { pVisible.delete(target); paperRelease(target); }
+    }
+  }, { root: prb });
   pDivs = PAPER.pages.map((src, i) => {
     const d = document.createElement("div"), im = document.createElement("img"), [w, h] = (PAPER.sizes && PAPER.sizes[i]) || [PAPER.w, PAPER.h];
     d.className = "pp"; d.style.aspectRatio = `${w} / ${h}`; im.alt = `The paper, page ${i + 1}`; im.loading = "lazy"; im.decoding = "async"; im.src = src;
-    d.appendChild(im); prb.appendChild(d); return d;
+    d.dataset.page = i + 1;
+    d.appendChild(im); prb.appendChild(d);
+    if (observer) observer.observe(d);
+    return d;
   });
 }
-function paperZoom(z) { pZoom = z; prb.style.setProperty("--pw", (z ? P_READ : P_FIT) + "px"); prz.textContent = z ? "Whole page" : "Zoom in"; prz.setAttribute("aria-pressed", String(z)); }
+function paperZoom(z) {
+  pZoom = z;
+  prb.style.setProperty("--paper-zoom", z);
+  prz.textContent = z === 1 ? "Zoom in" : "Whole page";
+  prz.setAttribute("aria-pressed", String(z !== 1));
+  pr3.setAttribute("aria-pressed", String(z === 3));
+  for (const d of pVisible) paperDraw(d);
+}
+
+// Page and reader rectangles share the deck transform. Scroll distances are in
+// the reader's own CSS pixels even when the whole stage is scaled to the window.
+function paperAim(d, x, y, anchor = 0.5) {
+  const page = d.getBoundingClientRect(), view = prb.getBoundingClientRect(), scale = view.width / prb.offsetWidth;
+  prb.scrollLeft += (page.left + page.width * x - view.left) / scale - prb.clientWidth / 2;
+  prb.scrollTop += (page.top + page.height * y - view.top) / scale - prb.clientHeight * anchor;
+}
 // the reader's box as it starts from, or ends at, the chip
 const paperFromChip = () => `translate(${PCHIP.x - preader.offsetLeft}px, ${PCHIP.y - preader.offsetTop}px) scale(${PCHIP.w / preader.offsetWidth}, ${PCHIP.h / preader.offsetHeight})`;
 // open the paper: at a sentence's passage (its key, and the source the page gives it), or at its first page
@@ -10498,25 +10573,23 @@ function paperOpen(key, src) {
   paperBuild();
   const at = key ? PAPER.quotes[key] : null;
   for (const x of prb.querySelectorAll(".phl")) x.remove();
-  paperZoom(!!at);
   preader.querySelector(".prs").textContent = at ? `${src ? src + " · " : ""}page ${at.p + 1} of ${PAPER.n}` : `${PAPER.n} pages`;
   const was = pOpen; pOpen = true;
   preader.hidden = false; pveil.hidden = false; pchip.classList.add("gone");
-  let first = null;
+  paperZoom(at ? P_READ / P_FIT : 1);
   if (at) for (const [p, rs] of [[at.p, at.r], ...Object.entries(at.more || {})]) for (const r of rs) {
     const m = document.createElement("i"); m.className = "phl";
     m.style.cssText = `left:${(r[0] * 100).toFixed(2)}%;top:${(r[1] * 100).toFixed(2)}%;width:${(r[2] * 100).toFixed(2)}%;height:${(r[3] * 100).toFixed(2)}%`;
-    pDivs[+p].appendChild(m); if (!first) first = m;
+    pDivs[+p].appendChild(m);
   }
   if (at) {
     // the passage in the reader's middle: its lines on its first page
     const d = pDivs[at.p], x0 = Math.min(...at.r.map((r) => r[0])), x1 = Math.max(...at.r.map((r) => r[0] + r[2])), y0 = Math.min(...at.r.map((r) => r[1])), y1 = Math.max(...at.r.map((r) => r[1] + r[3]));
-    prb.scrollLeft = d.offsetLeft + ((x0 + x1) / 2) * d.offsetWidth - prb.clientWidth / 2;
     // (a figure's caption stands under it, a table's or an algorithm's title over it: the caption low or high in the
     // reader, so that what it names is in view with it; the user, 2026-11-15 20:40Z: a figure's reference opens the
     // paper at the figure, as a sentence's does at the sentence)
     const cap = /^fig/i.test(src || "") ? 0.86 : /^(table|alg)/i.test(src || "") ? 0.14 : 0.5;
-    prb.scrollTop = d.offsetTop + ((y0 + y1) / 2) * d.offsetHeight - prb.clientHeight * cap;
+    paperAim(d, (x0 + x1) / 2, (y0 + y1) / 2, cap);
   } else { prb.scrollLeft = 0; prb.scrollTop = 0; }
   if (!was && pMoves()) {
     preader.animate([{ transform: paperFromChip(), opacity: 0.4 }, { transform: "none", opacity: 1 }], { duration: 480, easing: P_EASE });
@@ -10601,13 +10674,16 @@ if (PAPER) {
   pchip.addEventListener("click", (e) => { e.stopPropagation(); paperOpen(null); });
   pveil.addEventListener("click", (e) => { e.stopPropagation(); paperClose(); });
   preader.querySelector(".prx").addEventListener("click", (e) => { e.stopPropagation(); paperClose(); });
-  prz.addEventListener("click", (e) => {
-    e.stopPropagation();
-    // the same point of the paper stays in the reader's middle
-    const w0 = pZoom ? P_READ : P_FIT, cx = (prb.scrollLeft + prb.clientWidth / 2) / prb.scrollWidth, cy = (prb.scrollTop + prb.clientHeight / 2) / prb.scrollHeight;
-    paperZoom(!pZoom);
-    if (w0) { prb.scrollLeft = cx * prb.scrollWidth - prb.clientWidth / 2; prb.scrollTop = cy * prb.scrollHeight - prb.clientHeight / 2; }
-  });
+  function zoomAtCenter(z) {
+    const view = prb.getBoundingClientRect(), cx = view.left + view.width / 2, cy = view.top + view.height / 2;
+    const d = pDivs.find(el => el.getBoundingClientRect().bottom >= cy) || pDivs.at(-1);
+    const box = d.getBoundingClientRect(), x = (cx - box.left) / box.width, y = (cy - box.top) / box.height;
+    paperZoom(z);
+    paperAim(d, x, y);
+  }
+  prz.addEventListener("click", () => zoomAtCenter(pZoom === 1 ? P_READ / P_FIT : 1));
+  pr3.addEventListener("click", () => zoomAtCenter(pZoom === 3 ? 1 : 3));
+  addEventListener("resize", () => { for (const d of pVisible) paperDraw(d); });
   // the reader keeps its own pointer, wheel and click: the page under it does not turn, and its scene is not dragged
   for (const el of [preader, pveil, pchip]) for (const t of ["pointerdown", "pointermove", "pointerup", "wheel", "click", "touchstart"]) el.addEventListener(t, (e) => e.stopPropagation(), { passive: true });
   // Escape closes it; while it is open the keys are the reader's (they scroll it), not the deck's
@@ -13942,7 +14018,7 @@ const FB_H2C = "https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2can
 const PAGE_THUMBS = {"about":"thumbs/about.jpg","all":"thumbs/all.jpg","c1":"thumbs/c1.jpg","c2":"thumbs/c2.jpg","c3":"thumbs/c3.jpg","demo":"thumbs/demo.jpg","exp-ablation":"thumbs/exp-ablation.jpg","exp-array":"thumbs/exp-array.jpg","exp-general":"thumbs/exp-general.jpg","exp-kg":"thumbs/exp-kg.jpg","exp-kg2":"thumbs/exp-kg2.jpg","exp-physics":"thumbs/exp-physics.jpg","exp-related":"thumbs/exp-related.jpg","exp-world":"thumbs/exp-world.jpg","explore":"thumbs/explore.jpg","gap":"thumbs/gap.jpg","how":"thumbs/how.jpg","idea":"thumbs/idea.jpg","inuse":"thumbs/inuse.jpg","level-1":"thumbs/level-1.jpg","motivation":"thumbs/motivation.jpg","open":"thumbs/open.jpg","s1":"thumbs/s1.jpg","s2":"thumbs/s2.jpg","s3":"thumbs/s3.jpg","see":"thumbs/see.jpg","sense2sim":"thumbs/sense2sim.jpg","sim-real":"thumbs/sim-real.jpg","start-2":"thumbs/start-2.jpg","start":"thumbs/start.jpg","terms":"thumbs/terms.jpg","title":"thumbs/title.jpg","use":"thumbs/use.jpg","who":"thumbs/who.jpg"};
 // what each answer says it came from: the simulation (its repository's name, Sense2Sim-<paper>), the kit's version and
 // the kind of reader (as picked on the first page, or the default kind marked "not picked"); tools/site.mjs fills S2S_SITE
-const S2S_SITE = {"name":"Sense2Sim-SwimHR","kit":"6.0.0-alpha.91","title":"SwimHR: Wearable-Free Heart Rate Monitoring for Swimmers via Water-Mediated ECG Sensing","url":"https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim-SwimHR/","build":"20261201T121427","opening":true};
+const S2S_SITE = {"name":"Sense2Sim-SwimHR","kit":"6.0.0-alpha.93","title":"SwimHR: Wearable-Free Heart Rate Monitoring for Swimmers via Water-Mediated ECG Sensing","url":"https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim-SwimHR/","build":"20261201T211958","opening":true};
 const s2sSite = () => S2S_SITE.name || (location.pathname.match(/\/(Sense2Sim-[^/]+)\//) || [])[1] || document.title;
 // (with the page's build: a note names the very version it was written on, so a step moved since can be found; the owner, 2026-11-28)
 const s2sKit = () => [S2S_SITE.kit, S2S_SITE.build].filter(Boolean).join(" · ");
